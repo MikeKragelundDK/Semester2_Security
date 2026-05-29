@@ -27,6 +27,10 @@
 !/docs/ARCHITECTURE.md
 !/docs/architecture.md
 
+# GitHub Actions CI/CD workflows.
+!/.github/
+!/.github/**
+
 # Maven project files.
 !/pom.xml
 !/mvnw
