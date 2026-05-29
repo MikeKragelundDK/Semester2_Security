@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}">Note</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/notes}">Private Noter</a>
+    <nav class="nav">
+        <a th:href="@{/notes}">Mine noter</a>
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button type="submit" class="link-button">Log ud</button>
+        </form>
+    </nav>
+</header>
+
+<main class="shell narrow">
+    <section class="panel">
+        <p class="eyebrow">Note</p>
+        <h1 th:text="${pageTitle}">Note</h1>
+
+        <form th:action="${formAction}" th:object="${noteForm}" method="post" class="form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <label for="title">Titel</label>
+            <input id="title" type="text" th:field="*{title}" required maxlength="120">
+            <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+
+            <label for="content">Indhold</label>
+            <textarea id="content" th:field="*{content}" required maxlength="5000" rows="12"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></p>
+
+            <div class="actions">
+                <button class="button primary" type="submit" th:text="${submitLabel}">Gem</button>
+                <a class="button secondary" th:href="@{/notes}">Annuller</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

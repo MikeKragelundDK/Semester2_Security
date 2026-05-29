@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log ind</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell narrow">
+    <section class="panel">
+        <p class="eyebrow">Login</p>
+        <h1>Log ind</h1>
+
+        <div class="message success" th:if="${param.registered}">Kontoen er oprettet. Du kan logge ind nu.</div>
+        <div class="message success" th:if="${param.logout}">Du er logget ud.</div>
+        <div class="message danger" th:if="${param.error}">Email eller password er forkert.</div>
+        <div class="message danger" th:if="${param.blocked}">For mange fejlede loginforsøg. Vent lidt og prøv igen.</div>
+
+        <form th:action="@{/login}" method="post" class="form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+
+            <button class="button primary" type="submit">Log ind</button>
+        </form>
+
+        <p class="muted">Ny bruger? <a th:href="@{/register}">Opret konto</a>.</p>
+    </section>
+</main>
+</body>
+</html>

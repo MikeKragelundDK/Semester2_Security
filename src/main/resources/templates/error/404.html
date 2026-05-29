@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ikke fundet</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell narrow">
+    <section class="panel">
+        <p class="eyebrow">404</p>
+        <h1>Siden blev ikke fundet</h1>
+        <p class="lead">Noten findes ikke, eller du har ikke adgang til den.</p>
+        <a class="button secondary" th:href="@{/notes}">Tilbage til noter</a>
+    </section>
+</main>
+</body>
+</html>

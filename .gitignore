@@ -1,0 +1,35 @@
+# Ignore everything by default.
+/*
+
+# Keep this file.
+!/.gitignore
+
+# Application source.
+!/src/
+!/src/**
+
+# DAST artifacts kept for the exam hand-in.
+!/dast/
+!/dast/**
+/dast/README.md
+/dast/readme.md
+!/dast/zap-report.html
+
+# Project documentation.
+!/README.md
+!/readme.md
+!/THREAT_MODEL.md
+!/threat_model.md
+!/AI_USEAGE.md
+!/DAST.md
+!/docs/
+/docs/*
+!/docs/ARCHITECTURE.md
+!/docs/architecture.md
+
+# Maven project files.
+!/pom.xml
+!/mvnw
+!/mvnw.cmd
+!/.mvn/
+!/.mvn/**

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adgang nægtet</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell narrow">
+    <section class="panel">
+        <p class="eyebrow">403</p>
+        <h1>Adgang nægtet</h1>
+        <p class="lead">Du har ikke adgang til denne handling.</p>
+        <a class="button secondary" th:href="@{/notes}">Tilbage til noter</a>
+    </section>
+</main>
+</body>
+</html>

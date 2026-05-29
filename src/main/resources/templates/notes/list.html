@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mine noter</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/notes}">Private Noter</a>
+    <nav class="nav">
+        <a th:href="@{/notes/new}">Ny note</a>
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button type="submit" class="link-button">Log ud</button>
+        </form>
+    </nav>
+</header>
+
+<main class="shell">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Notes</p>
+            <h1>Mine noter</h1>
+        </div>
+        <a class="button primary" th:href="@{/notes/new}">Ny note</a>
+    </section>
+
+    <section class="empty-state" th:if="${#lists.isEmpty(notes)}">
+        <h2>Ingen noter endnu</h2>
+        <p>Opret din første private note.</p>
+    </section>
+
+    <section class="note-list" th:if="${!#lists.isEmpty(notes)}">
+        <article class="note-card" th:each="note : ${notes}">
+            <a th:href="@{/notes/{id}(id=${note.id})}">
+                <h2 th:text="${note.title}">Titel</h2>
+                <p th:text="${#strings.abbreviate(note.content, 180)}">Kort tekst</p>
+                <span th:text="${note.updatedAt}">Dato</span>
+            </a>
+        </article>
+    </section>
+</main>
+</body>
+</html>

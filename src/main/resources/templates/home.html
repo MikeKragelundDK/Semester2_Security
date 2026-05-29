@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Private Noter</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell narrow">
+    <section class="panel">
+        <p class="eyebrow">Sikker noteapp</p>
+        <h1>Private noter med adgangskontrol</h1>
+        <p class="lead">
+            En server-side rendered Spring Boot-applikation til eksamensdemo af login,
+            sessions, CSRF-beskyttelse, inputvalidering og IDOR-sikret noteadgang.
+        </p>
+        <div class="actions">
+            <a class="button primary" th:href="@{/register}">Opret konto</a>
+            <a class="button secondary" th:href="@{/login}">Log ind</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
